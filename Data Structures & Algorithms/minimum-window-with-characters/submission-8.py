@@ -1,0 +1,23 @@
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+
+        window = Counter()
+        need = Counter(t)
+        left = 0
+        ans = ""
+        l, r = -1, -1
+        def is_valid():
+            return all(window.get(key, -1) >= count for key, count in need.items())
+
+        for right in range(len(s)):
+
+            window[s[right]] += 1
+            if s[right] not in need or window[s[right]] < need[s[right]]:
+                continue
+            while is_valid():
+                if not ans or  (r - l + 1) > (right - left + 1):
+                    l, r = left, right
+                window[s[left]] -=1
+                left += 1
+        return s[l: r + 1]
+            
